@@ -45,7 +45,7 @@ Projekt składa się z:
 5. Otwórz w sieci domowej:
 
    - aplikacja: `http://IP_SERWERA:8075`
-   - panel Zigbee2MQTT: `http://IP_SERWERA:8080`
+   - panel Zigbee2MQTT: `http://IP_SERWERA:8081`
 
 Na tym etapie nie resetuj jeszcze czujników sparowanych ze SmartLife. Czujnik Zigbee może należeć tylko do jednej sieci Zigbee; migrację do Zigbee2MQTT wykonamy po potwierdzeniu, że koordynator działa.
 

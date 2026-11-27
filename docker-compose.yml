@@ -20,7 +20,7 @@ services:
     devices:
       - "/dev/serial/by-id/usb-Itead_Sonoff_Zigbee_3.0_USB_Dongle_Plus_V2_c46c9cd70491f0119340736236f0e4ad-if00-port0:/dev/ttyUSB0"
     ports:
-      - "8080:8080"
+      - "8081:8080"
 
   app:
     build:
