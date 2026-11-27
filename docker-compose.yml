@@ -1,0 +1,46 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: temperature-charts-mosquitto
+    restart: unless-stopped
+    volumes:
+      - ./mosquitto/config:/mosquitto/config:ro
+      - mosquitto_data:/mosquitto/data
+
+  zigbee2mqtt:
+    image: koenkk/zigbee2mqtt:latest
+    container_name: temperature-charts-zigbee2mqtt
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    environment:
+      TZ: ${TZ:-Europe/Warsaw}
+    volumes:
+      - ./zigbee2mqtt-data:/app/data
+    devices:
+      - "/dev/serial/by-id/usb-Itead_Sonoff_Zigbee_3.0_USB_Dongle_Plus_V2_c46c9cd70491f0119340736236f0e4ad-if00-port0:/dev/ttyUSB0"
+    ports:
+      - "8080:8080"
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ghcr.io/maclor/temperature-charts:latest
+    container_name: temperature-charts-app
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    environment:
+      TZ: ${TZ:-Europe/Warsaw}
+      MQTT_HOST: mosquitto
+      MQTT_PORT: "1883"
+      MQTT_BASE_TOPIC: zigbee2mqtt
+      DB_PATH: /data/temperature.db
+    volumes:
+      - ./app-data:/data
+    ports:
+      - "8075:8000"
+
+volumes:
+  mosquitto_data:

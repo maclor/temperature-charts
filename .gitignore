@@ -1,0 +1,21 @@
+# Runtime data
+app-data/*
+!app-data/.gitkeep
+zigbee2mqtt-data/*
+!zigbee2mqtt-data/configuration.yaml
+!zigbee2mqtt-data/.gitkeep
+
+# Mosquitto persistence is kept in a Docker named volume, but ignore local data if created.
+mosquitto/data/*
+mosquitto/log/*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local environment and editor files
+.env
+.DS_Store
+.idea/
+.vscode/

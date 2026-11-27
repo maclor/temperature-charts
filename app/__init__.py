@@ -1,0 +1,1 @@
+"""Temperature Charts application."""

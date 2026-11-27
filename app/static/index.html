@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Temperature Charts</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">DOMOWA SIEĆ · ZIGBEE</p>
+        <h1>Temperature Charts</h1>
+      </div>
+      <div id="mqtt-status" class="status status-unknown">Sprawdzanie MQTT…</div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel controls">
+        <div class="panel-heading">
+          <h2>Filtry</h2>
+          <button id="refresh-button" class="icon-button" title="Odśwież dane">↻</button>
+        </div>
+
+        <label for="metric">Parametr</label>
+        <select id="metric">
+          <option value="temperature">Temperatura (°C)</option>
+          <option value="humidity">Wilgotność (%)</option>
+          <option value="battery">Bateria (%)</option>
+        </select>
+
+        <div class="label-row">
+          <label>Czujniki</label>
+          <button id="toggle-sensors" class="text-button">Wszystkie</button>
+        </div>
+        <div id="sensors" class="sensor-list">
+          <p class="muted">Brak wykrytych czujników.</p>
+        </div>
+
+        <div class="label-row range-heading">
+          <label>Zakres</label>
+        </div>
+        <div class="quick-ranges">
+          <button data-hours="24" class="active">24h</button>
+          <button data-days="3">3 dni</button>
+          <button data-days="7">7 dni</button>
+          <button data-days="30">30 dni</button>
+        </div>
+
+        <label for="from">Od</label>
+        <input id="from" type="datetime-local" />
+        <label for="to">Do</label>
+        <input id="to" type="datetime-local" />
+        <button id="apply" class="primary-button">Pokaż wykres</button>
+      </aside>
+
+      <section class="content">
+        <div class="panel chart-panel">
+          <div class="chart-heading">
+            <div>
+              <p class="eyebrow">POMIARY</p>
+              <h2 id="chart-title">Temperatura</h2>
+            </div>
+            <p id="chart-range" class="muted"></p>
+          </div>
+          <div id="empty-state" class="empty-state">
+            <strong>Brak danych do wyświetlenia</strong>
+            <span>Uruchom Zigbee2MQTT i sparuj pierwszy czujnik, aby zobaczyć pomiary.</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chart" aria-label="Wykres pomiarów"></canvas>
+            <div id="tooltip" class="tooltip" hidden></div>
+          </div>
+          <div id="legend" class="legend"></div>
+        </div>
+
+        <div class="panel info-panel">
+          <div>
+            <h2>Stan czujników</h2>
+            <p class="muted">Dane pojawią się automatycznie po odebraniu wiadomości z Zigbee2MQTT.</p>
+          </div>
+          <div id="sensor-cards" class="sensor-cards"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
